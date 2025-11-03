@@ -1,0 +1,211 @@
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Seguridad de Aplicaciones — Defensa Contra Vulnerabilidades</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1a0a1f;
+  --bg2:#3a0ca3;
+  --card:rgba(255,255,255,0.06);
+  --accent:#f472b6;
+  --muted:rgba(255,255,255,0.75);
+  --text:#fff;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--text);overflow-x:hidden;
+}
+header{
+  max-width:1000px;margin:40px auto 20px;
+  display:flex;align-items:center;gap:16px;padding:0 20px;
+}
+.logo{
+  width:70px;height:70px;border-radius:14px;
+  background:linear-gradient(135deg,#f472b6,#9333ea);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:22px;
+  box-shadow:0 10px 30px rgba(20,0,40,0.6);
+}
+main{max-width:1000px;margin:0 auto;padding:20px;}
+section{
+  background:var(--card);border-radius:12px;padding:20px;
+  margin-bottom:16px;backdrop-filter:blur(5px);
+  box-shadow:0 6px 25px rgba(50,0,70,0.5);
+  transition:transform .3s ease;
+}
+section:hover{transform:translateY(-4px);}
+.img-section{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+}
+.texto{flex:1;}
+.img-box{
+  width:280px;height:180px;
+  background:rgba(255,255,255,0.08);
+  border-radius:10px;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+h2{color:var(--accent);margin-top:0;}
+button.toggle{
+  display:inline-block;margin-top:10px;
+  padding:8px 12px;border:0;border-radius:8px;
+  background:linear-gradient(90deg,#ec4899,#a855f7);
+  color:#fff;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 18px rgba(50,0,70,0.5);
+}
+.hidden{display:none;}
+footer{text-align:center;color:var(--muted);font-size:13px;margin:30px auto;}
+.volver{
+  display:inline-block;
+  margin:30px auto;
+  padding:10px 18px;
+  background:linear-gradient(90deg,#ec4899,#a855f7);
+  color:#fff;
+  font-weight:700;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(50,0,70,0.5);
+  text-decoration:none;
+}
+.volver:hover{opacity:0.9;}
+#bgCanvas{position:fixed;inset:0;z-index:-1;}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<header>
+  <div class="logo">SA</div>
+  <div>
+    <h1>Seguridad de Aplicaciones</h1>
+    <p class="lead">Defensa Contra Vulnerabilidades en Software</p>
+  </div>
+</header>
+
+<main>
+  <section class="img-section">
+    <div class="texto">
+      <h2>¿Qué es la Seguridad de Aplicaciones?</h2>
+      <p>La seguridad de aplicaciones se centra en proteger los programas de software contra amenazas y vulnerabilidades. Incluye prácticas que aseguran la protección desde el diseño hasta el despliegue, integrando la seguridad en todo el ciclo de vida del desarrollo de software (SDLC).</p>
+      <button class="toggle" data-target="extra1">Ver ejemplos de medidas</button>
+      <div id="extra1" class="hidden">
+        <p>Ejemplos: control de acceso seguro, validación de entradas, cifrado de datos y gestión segura de sesiones.</p>
+      </div>
+    </div>
+    <div class="img-box">
+      <!-- Cadena base64 1 integrada -->
+      <img src="data:image/png;base64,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" alt="Descripción de la imagen" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">
+    </div>
+  </section>
+
+  <section>
+    <h2>Importancia de la Seguridad de Aplicaciones</h2>
+    <p><strong>Protección de Datos:</strong> Las aplicaciones almacenan información crítica que debe protegerse.</p>
+    <p><strong>Prevención de Ataques:</strong> Evita vulnerabilidades como inyecciones SQL o XSS.</p>
+    <p><strong>Cumplimiento Normativo:</strong> Garantiza el cumplimiento de normas y leyes de protección de datos.</p>
+    <p><strong>Reputación de la Marca:</strong> Un fallo de seguridad afecta la confianza del cliente.</p>
+    <button class="toggle" data-target="extra2">Ver ejemplos de ataques</button>
+    <div id="extra2" class="hidden">
+      <ul>
+        <li><strong>Inyección SQL:</strong> inserción de código malicioso en consultas de bases de datos.</li>
+        <li><strong>XSS:</strong> scripts maliciosos incrustados en páginas.</li>
+        <li><strong>DoS:</strong> saturación de servicios para bloquear su funcionamiento.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vulnerabilidades Comunes</h2>
+    <h3>1. Inyección de Código</h3>
+    <p>Permite a un atacante insertar comandos o código SQL en consultas de la aplicación.</p>
+    <h3>2. Cross-Site Scripting (XSS)</h3>
+    <p>Los atacantes inyectan scripts maliciosos que se ejecutan en el navegador del usuario.</p>
+    <h3>3. Autenticación Insegura</h3>
+    <p>Una mala gestión de sesiones o contraseñas puede permitir el secuestro de cuentas.</p>
+    <h3>4. Configuración Incorrecta</h3>
+    <p>Configuraciones por defecto o mal estables dejan puertas abiertas a ataques.</p>
+    <button class="toggle" data-target="extra3">Ver cómo prevenirlas</button>
+    <div id="extra3" class="hidden">
+      <ul>
+        <li>Validar todas las entradas del usuario.</li>
+        <li>Utilizar contraseñas cifradas y tokens seguros.</li>
+        <li>Evitar el uso de configuraciones predeterminadas.</li>
+        <li>Usar HTTPS y certificados válidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prácticas de Seguridad en el Desarrollo</h2>
+    <h3>1. Integrar Seguridad en el SDLC</h3>
+    <p>Aplicar principios de codificación segura desde el inicio del desarrollo y realizar revisiones de código periódicas.</p>
+    <h3>2. Pruebas de Seguridad</h3>
+    <p>Simular ataques (pruebas de penetración) y usar herramientas de escaneo automatizadas para detectar vulnerabilidades.</p>
+    <h3>3. Formación y Concienciación</h3>
+    <p>Capacitar a los desarrolladores sobre las mejores prácticas y amenazas actuales.</p>
+    <h3>4. Actualizaciones y Parcheo</h3>
+    <p>Mantener las aplicaciones actualizadas y monitorear continuamente para detectar nuevas vulnerabilidades.</p>
+    <button class="toggle" data-target="extra4">Ver herramientas útiles</button>
+    <div id="extra4" class="hidden">
+      <ul>
+        <li><strong>OWASP:</strong> Guías y recursos sobre seguridad de aplicaciones.</li>
+        <li><strong>SAST:</strong> Analiza el código fuente antes de ejecutar.</li>
+        <li><strong>DAST:</strong> Detecta vulnerabilidades durante la ejecución.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Conclusión</h2>
+    <p>La seguridad de aplicaciones es esencial para proteger datos, usuarios e infraestructura. Incorporar medidas en cada fase del desarrollo y mantener una cultura de seguridad constante reduce drásticamente el riesgo de ataques.</p>
+  </section>
+
+  <div style="text-align:center;">
+    <a href="#" class="volver">Volver al índice</a>
+  </div>
+</main>
+
+<footer>
+  Página sobre Seguridad de Aplicaciones — fondo animado con estilo rosado y morado.
+</footer>
+
+<script>
+document.querySelectorAll('.toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=document.getElementById(btn.dataset.target);
+    t.classList.toggle('hidden');
+  });
+});
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let w=canvas.width=innerWidth,h=canvas.height=innerHeight;
+let parts=[];
+function rand(a,b){return Math.random()*(b-a)+a;}
+function create(){
+  const count=Math.min(80,Math.floor((w*h)/25000));
+  parts=[];
+  for(let i=0;i<count;i++){
+    parts.push({x:rand(0,w),y:rand(0,h),r:rand(1,3),vx:rand(-0.3,0.3),vy:rand(-0.3,0.3)});
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='rgba(255,192,203,0.06)';
+  for(const p of parts){
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;
+    if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize',()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight;create();});
+create();draw();
+</script>
+</body>
+</html>
